@@ -68,6 +68,36 @@ body{background:#fff}
 <h1>SKCMgo — SmartDash v4.1.8</h1>
 <div class="sub">Dashboard • Pentadbiran+ • Akademik • HEM • Kokurikulum • Arkib • Penjaga</div>
 </div>
+  <!-- Letak ini di tempat anda mahu papar tarikh/masa -->
+<div style="margin-left:auto" class="row">
+  <div id="dateTimeBox" style="font-weight:500;"></div>
+
+<script>
+// --- Paparan masa nyata: tarikh, masa, dan hari dalam Bahasa Melayu ---
+function updateDateTime() {
+  const now = new Date();
+  
+  const hariList = ["Ahad", "Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu"];
+  const bulanList = ["Januari", "Februari", "Mac", "April", "Mei", "Jun",
+                     "Julai", "Ogos", "September", "Oktober", "November", "Disember"];
+  
+  const hari = hariList[now.getDay()];
+  const tarikh = now.getDate().toString().padStart(2, '0');
+  const bulan = bulanList[now.getMonth()];
+  const tahun = now.getFullYear();
+  
+  const jam = now.getHours().toString().padStart(2, '0');
+  const minit = now.getMinutes().toString().padStart(2, '0');
+  const saat = now.getSeconds().toString().padStart(2, '0');
+  
+  const teks = `${hari}, ${tarikh} ${bulan} ${tahun}, ${jam}:${minit}:${saat} PTG`;
+  document.getElementById("dateTimeBox").textContent = teks;
+}
+
+// Kemaskini setiap 1 saat
+setInterval(updateDateTime, 1000);
+updateDateTime();
+</script>
 <div style="margin-left:auto" class="row">
 <button class="btn" id="btnTheme">🌗 Tema</button>
 <select id="accentSel" class="chip">
